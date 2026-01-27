@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RFID Scanner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .scanner-container {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        #tag-display {
+            font-size: 24px;
+            margin: 20px 0;
+            color: #333;
+        }
+        #timestamp {
+            color: #666;
+            font-size: 16px;
+        }
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: red;
+        }
+        .status-indicator.active {
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="scanner-container">
+        <div id="status-light" class="status-indicator"></div>
+        <h1>RFID Scanner</h1>
+        <div id="tag-display">Waiting for tag...</div>
+        <div id="timestamp"></div>
+    </div>
+
+    <script>
+        // Declare resetTimer in the global scope so it persists between function calls
+        let resetTimer;
+        
+        function updateScanDisplay(tagId, timestamp) {
+            const tagDisplay = document.getElementById('tag-display');
+            const timestampDisplay = document.getElementById('timestamp');
+            const statusLight = document.getElementById('status-light');
+    
+            if (tagId) {
+                tagDisplay.textContent = `Tag ID: ${tagId}`;
+                timestampDisplay.textContent = new Date(timestamp).toLocaleString();
+                statusLight.classList.add('active');
+                
+                // Clear any existing timer
+                clearTimeout(resetTimer);
+                
+                // Set a new timer to reset after 5 seconds (5000 milliseconds)
+                resetTimer = setTimeout(() => {
+                    tagDisplay.textContent = 'Waiting for tag...';
+                    timestampDisplay.textContent = '';
+                    statusLight.classList.remove('active');
+                }, 5000);
+            } else {
+                tagDisplay.textContent = 'Waiting for tag...';
+                timestampDisplay.textContent = '';
+                statusLight.classList.remove('active');
+            }
+        }
+    
+        function pollLastScan() {
+            fetch('/get-last-scan/')
+                .then(response => response.json())
+                .then(data => {
+                    // Only update if this is a new scan (within the last 5 seconds)
+                    const currentTime = new Date().getTime();
+                    const scanTime = new Date(data.timestamp).getTime();
+                    
+                    // If the scan is less than 5 seconds old, display it
+                    if (data.tag_id && (currentTime - scanTime < 5000)) {
+                        updateScanDisplay(data.tag_id, data.timestamp);
+                    } else {
+                        // Otherwise, don't show the last scan from history
+                        updateScanDisplay(null, null);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    updateScanDisplay(null, null);
+                });
+        }
+    
+        // Initialize with waiting state
+        updateScanDisplay(null, null);
+    
+        // Poll every 2 seconds
+        setInterval(pollLastScan, 2000);
+    </script>
+</body>
+</html>
