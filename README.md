@@ -76,22 +76,22 @@ To design and implement a **scalable and secure access control system** that:
 ## 📷 Project Screenshots
 
 ### 🔌 Circuit Design (ESP32 + RC522)
-![Circuit Design Diagram](Images/Screenshot 2026-01-27 165023.png)
+![Circuit Design Diagram](Images/Screenshot%202026-01-27%20165023.png)
 
 ---
 
 ### 🧪 Hardware Implementation
-![Hardware Setup](Images/Screenshot 2026-01-27 165034.png)
+![Hardware Setup](Images/Screenshot%202026-01-27%20165034.png)
 
 ---
 
 ### 🗄️ Database Access Logs
-![RFID Access Logs](Images/Screenshot 2026-01-27 165110.png)
+![RFID Access Logs](Images/Screenshot%202026-01-27%20165110.png)
 
 ---
 
 ### 🌐 Web Dashboard – RFID Scanner
-![RFID Scanner Web UI](Images/Screenshot 2026-01-27 165118.png)
+![RFID Scanner Web UI](Images/Screenshot%202026-01-27%20165118.png)
 
 ---
 
