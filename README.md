@@ -1,17 +1,18 @@
 # RFID-Based Access Control System using ESP32 and Django
 
 ## 📌 Project Overview
-This project implements a **secure RFID-based access control system** using the **ESP32 microcontroller** and a **Django web backend**. The system authenticates users through RFID tags and maintains real-time access logs via a web dashboard.
+This project implements a **secure RFID-based access control system** using an **ESP32 microcontroller** and a **Django web backend**.  
+Authorized users are granted access through RFID tags, while all access attempts are logged and monitored in real time via a web dashboard.
 
-It is designed as part of the **Wireless and Mobile Communications Lab (BECE317P)** and demonstrates practical integration of **IoT hardware with a web-based backend**.
+This project was developed as part of the **Wireless and Mobile Communications Lab (BECE317P)**.
 
 ---
 
 ## 🎯 Objective
-To design and implement a **scalable and secure access control system** where:
-- Authorized RFID tags are granted access
-- Unauthorized access attempts are logged
-- Administrators can manage users and view logs through a web interface
+To design and implement a **scalable and secure access control system** that:
+- Authenticates users using RFID tags  
+- Logs valid and invalid access attempts  
+- Provides an admin dashboard for monitoring and management  
 
 ---
 
@@ -21,61 +22,76 @@ To design and implement a **scalable and secure access control system** where:
 - ESP32-WROOM Microcontroller  
 - MFRC522 RFID Reader  
 - RFID Tags (13.56 MHz)  
-- Breadboard, Jumper Wires, Power Supply  
+- Breadboard, Jumper Wires  
+- Power Supply  
 
 ### Software
 - **MicroPython** – ESP32 programming  
 - **Django** – Backend framework  
 - **Django REST Framework** – API communication  
 - **SQLite / PostgreSQL** – Database  
-- **HTML, CSS, JavaScript, Tailwind CSS** – Frontend  
+- **HTML, CSS, JavaScript, Tailwind CSS** – Frontend UI  
 
 ---
 
 ## ⚙️ System Architecture
-1. **RFID Tag Scan**  
-   - ESP32 reads UID using RC522 module  
-
-2. **ESP32 → Django Server**  
-   - UID is sent via HTTP POST request  
-
-3. **Backend Validation**  
-   - Django validates UID  
-   - Logs access attempt (valid/invalid)  
-
-4. **Response & Feedback**  
-   - ESP32 receives access status  
-   - LED/Buzzer indicates result  
+1. RFID tag is scanned using the RC522 reader  
+2. ESP32 reads the UID and sends it to the Django backend via REST API  
+3. Backend validates the UID and logs the access attempt  
+4. Access status is returned to ESP32  
+5. LED/Buzzer provides feedback (Access Granted / Denied)  
 
 ---
 
 ## ✨ Key Features
-- RFID-based authentication system  
+- RFID-based authentication  
 - Real-time access logging  
 - Secure REST API communication  
-- Web-based admin dashboard  
-- SQLite database for UID & timestamp storage  
+- Admin dashboard for user and log management  
+- SQLite database to store UID and timestamps  
 
 ---
 
 ## 🧠 Implementation Details
 
 ### ESP32 (MicroPython)
-- Uses `MFRC522` library for RFID scanning  
-- Connects to WiFi network  
-- Sends UID securely to backend  
-- Provides LED/Buzzer feedback for access result  
+- Interfaces with RC522 using MFRC522 library  
+- Connects to WiFi and sends UID via HTTP POST  
+- Receives access status from backend  
+- Uses LED/Buzzer for feedback  
 
 ### Django Backend
 **Models**
-- `RFIDUser` – Stores authorized RFID UIDs  
-- `AccessLog` – Records every access attempt  
+- `RFIDUser` – Stores authorized RFID tag UIDs  
+- `AccessLog` – Stores scan attempts with timestamp  
 - `AdminUser` – Custom admin authentication  
 
 **Security**
-- Token-based API authentication  
+- Token-based authentication for ESP32  
 - RFID-based pre-authentication  
-- Rate limiting for API protection  
+- Rate limiting on API endpoints  
+
+---
+
+## 📷 Project Screenshots
+
+### 🔌 Circuit Design (ESP32 + RC522)
+![Circuit Design Diagram](Screenshot 2026-01-27 165023.png)
+
+---
+
+### 🧪 Hardware Implementation
+![Hardware Setup](Screenshot 2026-01-27 165034.png)
+
+---
+
+### 🗄️ Database Access Logs
+![RFID Access Logs](Screenshot 2026-01-27 165110.png)
+
+---
+
+### 🌐 Web Dashboard – RFID Scanner
+![RFID Scanner Web UI](Screenshot 2026-01-27 165118.png)
 
 ---
 
@@ -83,30 +99,25 @@ To design and implement a **scalable and secure access control system** where:
 
 | Challenge | Solution |
 |---------|---------|
-| RFID with MicroPython | Used open-source MFRC522 library |
-| Secure ESP32 ↔ Django communication | Token authentication |
-| Two-factor authentication | Custom Django login flow |
-| Real-time updates | AJAX-based live log updates |
+| Interfacing RFID with MicroPython | Used open-source MFRC522 library |
+| Secure ESP32 ↔ Django communication | Implemented token-based authentication |
+| Two-factor authentication | Customized Django login workflow |
+| Real-time updates | Used AJAX for live dashboard refresh |
 
 ---
 
 ## 🔮 Future Enhancements
-- Camera module integration  
+- Camera module for capturing access attempts  
 - Email/SMS alerts for unauthorized access  
-- Analytics dashboard with charts  
-- NFC / mobile-based access  
-- Offline ESP32 caching and sync  
-
----
-
-## 📷 Screenshots
-Screenshots of the RFID scanner UI and access logs are included in the project report.
+- Analytics dashboard with charts and heatmaps  
+- NFC / mobile-based authentication  
+- Offline UID caching on ESP32 with sync support  
 
 ---
 
 ## 📚 Course Information
+- **Course Name:** Wireless and Mobile Communications Lab  
 - **Course Code:** BECE317P  
-- **Course:** Wireless and Mobile Communications Lab  
 
 ---
 
@@ -117,4 +128,5 @@ Screenshots of the RFID scanner UI and access logs are included in the project r
 ---
 
 ## ✅ Conclusion
-This project demonstrates a **real-world IoT access control solution** combining embedded systems and web technologies. It is suitable for applications such as **labs, hostels, offices, and secure facilities**, offering scalability, security, and ease of management.
+This project demonstrates a **real-world IoT-based access control system** by integrating embedded hardware with a robust web backend.  
+It is suitable for applications such as **offices, labs, hostels, and secure facilities**, offering reliability, scalability, and ease of management.
